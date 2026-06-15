@@ -2,26 +2,157 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stock Market Learning Path</title>
+<title>Ledger &amp; Edge — Markets &amp; Mindset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head><body>
-<header class="hero"><div><p class="eyebrow">Self paced course</p><h1>Stock Market Learning Path</h1><p class="sub">A safer, structured way to learn markets, investing, trading mechanics, risk management, and trading psychology.</p><div class="hero-actions"><a href="#lessons" class="btn">Start lessons</a><a href="#journal" class="btn secondary">Open journal</a></div></div><div class="card warning"><strong>Important</strong><p>This is education, not financial advice. Do not risk real money until you have a written plan, risk rules, and a paper trading record.</p></div></header>
-<nav class="top"><a href="#map">Map</a><a href="#lessons">Lessons</a><a href="#tools">Tools</a><a href="#journal">Journal</a><a href="#resources">Resources</a></nav>
+
+<header class="hero">
+  <div>
+    <span class="eyebrow">Self-paced field guide · 22 entries</span>
+    <h1>Ledger &amp; Edge</h1>
+    <p class="sub">A structured path through how markets actually work — and the mindset that decides whether you survive them. Mechanics, risk, and research come first. Psychology runs through all of it.</p>
+    <div class="hero-actions">
+      <a href="#lessons" class="btn">Open the ledger</a>
+      <a href="#journal" class="btn secondary">Start journal</a>
+    </div>
+  </div>
+  <div class="card warning">
+    <strong>Read before trading</strong>
+    <p>This is education, not financial advice. Paper trade — track fake trades on paper or in a simulator — until you have a written plan, risk rules, and a track record you trust.</p>
+  </div>
+</header>
+
+<nav class="top">
+  <a href="#map">Map</a>
+  <a href="#lessons">Lessons</a>
+  <a href="#tools">Tools</a>
+  <a href="#journal">Journal</a>
+  <a href="#resources">Resources</a>
+</nav>
+
 <main>
-<section id="map" class="panel"><h2>Course map</h2><p>The original curriculum moves beginner → investor/trader. I tightened the path so you learn ownership, risk, and process before chart patterns or leverage.</p><div class="stages">
-<div><h3>1. Foundations</h3><p>Ch. 1 to 5. Markets, trading mechanics, risk, diversification.</p></div>
-<div><h3>2. Practical skills</h3><p>Ch. 6 to 10. Valuation, compounding, research, position sizing.</p></div>
-<div><h3>3. Deep analysis</h3><p>Ch. 11 to 14. Tracking, charts, derivatives, macro context.</p></div>
-<div><h3>4. Personal plan</h3><p>Ch. 15 to 17. History, ethics, and your written investing/trading plan.</p></div>
-</div></section>
-<section id="progress" class="panel"><h2>Your progress</h2><div class="progressbar"><span id="bar"></span></div><p id="progressText">0 of 17 lessons complete</p><button onclick="resetProgress()" class="small danger">Reset progress</button></section>
-<section id="lessons" class="panel"><h2>Lessons</h2><div id="lessonGrid" class="grid"></div><article id="lessonView" class="lesson"></article></section>
-<section id="tools" class="panel"><h2>Tools</h2><div class="toolgrid"><div class="tool"><h3>Position size calculator</h3><label>Account size ($)<input id="acct" type="number" value="10000"></label><label>Risk per trade (%)<input id="riskpct" type="number" value="1" step="0.1"></label><label>Entry price ($)<input id="entry" type="number" value="50" step="0.01"></label><label>Stop price ($)<input id="stop" type="number" value="47.50" step="0.01"></label><button onclick="calcSize()">Calculate</button><p id="sizeOut" class="result"></p></div><div class="tool"><h3>Trading plan checklist</h3><label><input type="checkbox"> I know my time horizon.</label><label><input type="checkbox"> I know my max loss per trade.</label><label><input type="checkbox"> I wrote entry, stop, target, and invalidation before entry.</label><label><input type="checkbox"> I can explain why I might be wrong.</label><label><input type="checkbox"> I am paper trading before real money.</label></div></div></section>
-<section id="journal" class="panel"><h2>Paper trading journal</h2><p>Track fake trades first. Your goal is not to prove you are smart. Your goal is to find out whether your process is disciplined.</p><div class="journalform"><input id="jTicker" placeholder="Ticker"><input id="jThesis" placeholder="Thesis"><input id="jEntry" placeholder="Entry"><input id="jStop" placeholder="Stop"><input id="jResult" placeholder="Result / lesson"><button onclick="addJournal()">Add entry</button></div><table><thead><tr><th>Date</th><th>Ticker</th><th>Thesis</th><th>Entry</th><th>Stop</th><th>Result</th></tr></thead><tbody id="journalRows"></tbody></table><button onclick="exportJournal()" class="small">Export CSV</button><button onclick="clearJournal()" class="small danger">Clear journal</button></section>
-<section id="resources" class="panel"><h2>Original resources</h2><p>These files came from the curriculum package you uploaded. The website uses short summaries and learning activities so you are not just rereading PDFs.</p><ul class="resources">
-<li><a href="resources/stock market curriculum.pdf">Stock market curriculum PDF</a></li>
-<li><a href="resources/discord_edition_stock_market_curriculum.pdf">Discord edition curriculum PDF</a></li>
-<li><a href="resources/Redesigned_Stock_Market_Curriculum_Presentation.pdf">Presentation PDF</a></li>
-<li><a href="resources/Trading_in_the_Zone_complete_and_formatted_-_Mark_Douglas_1.pdf">Trading in the Zone PDF</a></li>
-<li><a href="resources/The_Disciplined_Trader__Developing_Winning_Attitudes_1.pdf">The Disciplined Trader PDF</a></li>
-</ul></section></main><footer>Built for self-study. Save the folder somewhere permanent so your browser progress and journal stay available.</footer><script src="app.js"></script></body></html>
+
+<section id="map" class="panel">
+  <h2>The route</h2>
+  <p>Twenty-two entries in five stages. The first four stages build outward from "what is a share" to "what's your plan." The fifth — Trading Psychology — isn't a reward at the end; it's the lens the rest is read through. Mark Douglas's <em>Trading in the Zone</em> and <em>The Disciplined Trader</em> are distilled into lessons 18–22.</p>
+  <div class="stages">
+    <div class="stage-row s-foundations">
+      <svg class="spark" width="28" height="20" viewBox="0 0 28 20"><polyline points="0,16 6,9 12,13 18,4 24,11" fill="none" stroke="#4F7A68" stroke-width="2"/></svg>
+      <h3>1 · Foundations</h3>
+      <p>Lessons 1–5. What stocks are, how trades happen, market structure, risk basics, diversification.</p>
+    </div>
+    <div class="stage-row s-practical">
+      <svg class="spark" width="28" height="20" viewBox="0 0 28 20"><polyline points="0,16 6,9 12,13 18,4 24,11" fill="none" stroke="#4A6A8A" stroke-width="2"/></svg>
+      <h3>2 · Practical skills</h3>
+      <p>Lessons 6–10. Valuation, compounding, schools of thought, research, position sizing.</p>
+    </div>
+    <div class="stage-row s-deep">
+      <svg class="spark" width="28" height="20" viewBox="0 0 28 20"><polyline points="0,16 6,9 12,13 18,4 24,11" fill="none" stroke="#B68A2E" stroke-width="2"/></svg>
+      <h3>3 · Deep analysis</h3>
+      <p>Lessons 11–14. Tracking results, charts, derivatives and leverage, macro context.</p>
+    </div>
+    <div class="stage-row s-strategy">
+      <svg class="spark" width="28" height="20" viewBox="0 0 28 20"><polyline points="0,16 6,9 12,13 18,4 24,11" fill="none" stroke="#1F2A3D" stroke-width="2"/></svg>
+      <h3>4 · Strategy &amp; personalization</h3>
+      <p>Lessons 15–17. Market history, ethics, and your own written plan.</p>
+    </div>
+    <div class="stage-row s-psychology">
+      <svg class="spark" width="28" height="20" viewBox="0 0 28 20"><polyline points="0,16 6,9 12,13 18,4 24,11" fill="none" stroke="#6E5B8A" stroke-width="2"/></svg>
+      <h3>5 · Trading psychology</h3>
+      <p>Lessons 18–22. The market's nature, why "being right" backfires, thinking in probabilities, beliefs &amp; fear, and consistency as identity.</p>
+    </div>
+  </div>
+</section>
+
+<section id="progress" class="panel">
+  <h2>Your progress</h2>
+  <div class="progressbar"><span id="bar"></span></div>
+  <p id="progressText">0 of 22 entries complete</p>
+  <button onclick="resetProgress()" class="small secondary">Reset progress</button>
+</section>
+
+<section id="lessons" class="panel">
+  <h2>Lessons</h2>
+  <p>Each entry has the core ideas, practice tasks, and a short checkpoint quiz. Mark an entry complete once you've actually done the practice — not just read it.</p>
+  <div id="lessonGrid" class="grid"></div>
+  <article id="lessonView" class="lesson"></article>
+</section>
+
+<section id="tools" class="panel">
+  <h2>Instruments</h2>
+  <p>Three calculators referenced throughout the lessons. Numbers, not vibes.</p>
+  <div class="toolgrid">
+    <div class="tool">
+      <h3>Position size calculator</h3>
+      <label>Account size ($)<input id="acct" type="number" value="10000"></label>
+      <label>Risk per trade (%)<input id="riskpct" type="number" value="1" step="0.1"></label>
+      <label>Entry price ($)<input id="entry" type="number" value="50" step="0.01"></label>
+      <label>Stop price ($)<input id="stop" type="number" value="47.50" step="0.01"></label>
+      <button onclick="calcSize()">Calculate</button>
+      <p id="sizeOut" class="result"></p>
+    </div>
+    <div class="tool">
+      <h3>Compound growth calculator</h3>
+      <label>Starting amount ($)<input id="cgPrincipal" type="number" value="5000"></label>
+      <label>Annual return (%)<input id="cgRate" type="number" value="7" step="0.1"></label>
+      <label>Years<input id="cgYears" type="number" value="20"></label>
+      <label>Add per year ($, optional)<input id="cgAdd" type="number" value="0"></label>
+      <button onclick="calcCompound()">Calculate</button>
+      <p id="cgOut" class="result"></p>
+    </div>
+    <div class="tool">
+      <h3>Expected value calculator</h3>
+      <label>Win probability (%)<input id="evWinPct" type="number" value="40" step="1"></label>
+      <label>Average win ($)<input id="evWin" type="number" value="300" step="1"></label>
+      <label>Average loss ($)<input id="evLoss" type="number" value="100" step="1"></label>
+      <button onclick="calcEV()">Calculate</button>
+      <p id="evOut" class="result"></p>
+    </div>
+    <div class="tool">
+      <h3>Trading plan checklist</h3>
+      <label><input type="checkbox"> I know my time horizon.</label>
+      <label><input type="checkbox"> I know my max loss per trade.</label>
+      <label><input type="checkbox"> I wrote entry, stop, target, and invalidation before entry.</label>
+      <label><input type="checkbox"> I can explain why I might be wrong.</label>
+      <label><input type="checkbox"> I am paper trading before real money.</label>
+      <label><input type="checkbox"> I've accepted: anything can happen on this trade.</label>
+    </div>
+  </div>
+</section>
+
+<section id="journal" class="panel">
+  <h2>Paper trading journal</h2>
+  <p>Track fake trades first. Your goal is not to prove you are smart. Your goal is to find out whether your process is disciplined — and whether you can stick to it when a trade goes against you.</p>
+  <div class="journalform">
+    <input id="jTicker" placeholder="Ticker">
+    <input id="jThesis" placeholder="Thesis">
+    <input id="jEntry" placeholder="Entry">
+    <input id="jStop" placeholder="Stop">
+    <input id="jResult" placeholder="Result / lesson">
+    <button onclick="addJournal()">Add entry</button>
+  </div>
+  <table><thead><tr><th>Date</th><th>Ticker</th><th>Thesis</th><th>Entry</th><th>Stop</th><th>Result</th></tr></thead><tbody id="journalRows"></tbody></table>
+  <button onclick="exportJournal()" class="small secondary">Export CSV</button>
+  <button onclick="clearJournal()" class="small danger">Clear journal</button>
+</section>
+
+<section id="resources" class="panel">
+  <h2>Original resources</h2>
+  <p>The source material this site is built from. Lessons 1–17 distill the curriculum PDFs; lessons 18–22 distill the two psychology books — read the originals any time for the full depth.</p>
+  <ul class="resources">
+    <li><a href="resources/stock market curriculum.pdf">Stock market curriculum PDF</a><span class="note">Source for lessons 1–17</span></li>
+    <li><a href="resources/discord_edition_stock_market_curriculum.pdf">Discord edition curriculum PDF</a><span class="note">Source for lessons 1–17</span></li>
+    <li><a href="resources/Redesigned_Stock_Market_Curriculum_Presentation.pdf">Presentation PDF</a><span class="note">Overview / slides version</span></li>
+    <li><a href="resources/Trading_in_the_Zone_complete_and_formatted_-_Mark_Douglas_1.pdf">Trading in the Zone — Mark Douglas (PDF)</a><span class="note">Source for lessons 20–22 (five truths, consistency)</span></li>
+    <li><a href="resources/The_Disciplined_Trader__Developing_Winning_Attitudes_1.pdf">The Disciplined Trader — Mark Douglas (PDF)</a><span class="note">Source for lessons 18–19 (market nature, being right)</span></li>
+  </ul>
+</section>
+
+</main>
+<footer>Built for self-study. Save this folder somewhere permanent so your browser progress, quiz scores, and journal stay available.</footer>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body></html>
